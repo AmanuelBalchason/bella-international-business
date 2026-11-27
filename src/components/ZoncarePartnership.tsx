@@ -1,4 +1,7 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import signing from '@/assets/zoncare-moments/zoncare-signing.webp.asset.json';
+import visitGift from '@/assets/zoncare-moments/zoncare-visit-gift.webp.asset.json';
+import visitTeam from '@/assets/zoncare-moments/zoncare-visit-team.webp.asset.json';
 import { ChevronLeft, ChevronRight, MessageCircle } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageProvider';
 import Reveal from '@/components/Reveal';
@@ -30,6 +33,42 @@ export const bannerWa = `https://wa.me/251983233333?text=${encodeURIComponent(DE
 export const deviceWa = (name: string) =>
   `https://wa.me/251913941530?text=${encodeURIComponent(DEMO_MSG.replace('Device(s) of interest: __', `Device(s) of interest: Zoncare ${name}`))}`;
 
+const MOMENTS = [
+  { src: signing.url, caption: 'Exclusive distribution agreement signed at Zoncare HQ, China' },
+  { src: visitGift.url, caption: 'Zoncare visits Bella Healthcare HQ in Addis Ababa' },
+  { src: visitTeam.url, caption: 'Zoncare and Bella Healthcare leadership in Addis Ababa' },
+];
+
+const MomentsSlideshow = () => {
+  const { t } = useLanguage();
+  const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (paused) return;
+    const id = setInterval(() => setI((n) => (n + 1) % MOMENTS.length), 5000);
+    return () => clearInterval(id);
+  }, [paused]);
+  return (
+    <figure className="relative" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+      <div className="relative aspect-[3/2] overflow-hidden bg-zoncare-ink">
+        {MOMENTS.map((m, n) => (
+          <img key={m.src} src={m.src} alt={t(m.caption)} loading={n === 0 ? 'eager' : 'lazy'}
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${n === i ? 'opacity-100' : 'opacity-0'}`} />
+        ))}
+      </div>
+      <figcaption className="flex items-center justify-between gap-4 mt-4">
+        <span className="text-sm font-medium">{t(MOMENTS[i].caption)}</span>
+        <span className="flex gap-2 shrink-0">
+          {MOMENTS.map((m, n) => (
+            <button key={m.src} type="button" onClick={() => setI(n)} aria-label={`${t('Show photo')} ${n + 1}`}
+              className={`h-1.5 transition-all ${n === i ? 'w-8 bg-zoncare-ink' : 'w-4 bg-zoncare-ink/30'}`} />
+          ))}
+        </span>
+      </figcaption>
+    </figure>
+  );
+};
+
 /** Fixed launch banner replacing the Healthcare hero slider. */
 export const ZoncareBanner = () => {
   const { t } = useLanguage();
@@ -53,9 +92,7 @@ export const ZoncareBanner = () => {
           </div>
           <p className="text-sm text-zoncare-ink/65 mt-4 max-w-md">{t('Register your interest in an upcoming demonstration. Our team will confirm availability and arrangements with you.')}</p>
         </div>
-        <div className="bg-background aspect-[3/2] flex items-center justify-center overflow-hidden">
-          <img src={img('viv60')} alt={t('Zoncare ViV 60 color Doppler ultrasound system')} className="h-full w-full object-contain" />
-        </div>
+        <MomentsSlideshow />
       </div>
     </section>
   );
