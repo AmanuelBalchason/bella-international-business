@@ -25,6 +25,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -66,6 +67,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           background_color?: string | null
           banner_type?: string
@@ -125,6 +127,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_id?: string | null
           category_id?: string | null
@@ -213,6 +216,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -275,6 +279,7 @@ export type Database = {
           updated_at: string
           website_url: string | null
         }
+        ComputedFields: never
         Insert: {
           company_name: string
           created_at?: string
@@ -329,6 +334,7 @@ export type Database = {
           subject: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           assigned_to?: string | null
           company?: string | null
@@ -379,6 +385,7 @@ export type Database = {
           slug: string
           sort_order: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -417,6 +424,7 @@ export type Database = {
           id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           attempted_at?: string
           created_at?: string
@@ -453,6 +461,7 @@ export type Database = {
           status: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           company: string
           created_at?: string
@@ -497,6 +506,7 @@ export type Database = {
           status: Database["public"]["Enums"]["content_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           answer: string
           category_id?: string | null
@@ -555,6 +565,7 @@ export type Database = {
           updated_at: string
           years_experience: number | null
         }
+        ComputedFields: never
         Insert: {
           bio?: string | null
           created_at?: string
@@ -623,6 +634,7 @@ export type Database = {
           tags: string[] | null
           uploaded_by: string | null
         }
+        ComputedFields: never
         Insert: {
           alt_text?: string | null
           caption?: string | null
@@ -672,6 +684,7 @@ export type Database = {
           token_expires_at: string | null
           verification_token: string | null
         }
+        ComputedFields: never
         Insert: {
           email: string
           id?: string
@@ -696,7 +709,7 @@ export type Database = {
       }
       page_content: {
         Row: {
-          content_data: Json
+          content_data: NonNullable<Json>
           content_type: string
           created_at: string
           created_by: string | null
@@ -706,8 +719,9 @@ export type Database = {
           status: Database["public"]["Enums"]["content_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          content_data: Json
+          content_data: NonNullable<Json>
           content_type: string
           created_at?: string
           created_by?: string | null
@@ -718,7 +732,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
-          content_data?: Json
+          content_data?: NonNullable<Json>
           content_type?: string
           created_at?: string
           created_by?: string | null
@@ -746,9 +760,10 @@ export type Database = {
           id: string
           is_public: boolean
           setting_key: string
-          setting_value: Json
+          setting_value: NonNullable<Json>
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -756,7 +771,7 @@ export type Database = {
           id?: string
           is_public?: boolean
           setting_key: string
-          setting_value: Json
+          setting_value: NonNullable<Json>
           updated_at?: string
         }
         Update: {
@@ -766,7 +781,7 @@ export type Database = {
           id?: string
           is_public?: boolean
           setting_key?: string
-          setting_value?: Json
+          setting_value?: NonNullable<Json>
           updated_at?: string
         }
         Relationships: [
@@ -798,6 +813,7 @@ export type Database = {
           status: Database["public"]["Enums"]["content_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           client_image_id?: string | null
           client_name: string
@@ -870,13 +886,16 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      clean_expired_verification_tokens: { Args: never; Returns: undefined }
+      clean_expired_verification_tokens: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       create_first_admin: {
         Args: { admin_email: string; admin_name: string }
         Returns: undefined
       }
       get_public_leadership_profiles: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           bio: string
           created_at: string
@@ -892,9 +911,12 @@ export type Database = {
           years_experience: number
         }[]
       }
-      is_admin: { Args: never; Returns: boolean }
-      is_super_admin: { Args: never; Returns: boolean }
-      validate_admin_access: { Args: never; Returns: boolean }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_super_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      validate_admin_access: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
     }
     Enums: {
       content_status: "draft" | "published" | "archived"
