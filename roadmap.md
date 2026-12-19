@@ -1,12 +1,4 @@
-# Real Estate page
-- [x] Compact mobile availability into expandable rows while retaining desktop cards.
-- [x] Display the November 05, 2026 discount deadline and red tags beside all prices.
-- [x] Limit inventory to the five approved units and verify filters, translations and tour links.
-- [x] Replace the six amenity labels with a bilingual timed illustration slideshow; verify automatic and manual navigation.
-- [x] Remove the Real Estate Overview and bring Find Your Residence below the hero.
-- [x] Add the supplied Google map with branded City Side / River Side details and bilingual copy; verify the page.
-- [x] Focus the page on Bella Riverside Apartment and remove unrelated properties, images, and claims.
-- [x] Add optimized sales portraits and direct phone/email links.
-- [x] Update the Real Estate contact details and Book a Tour anchor.
-- [x] Translate new copy and verify desktop/mobile navigation and images.
-- [x] Add the supplied Riverside backdrop and welcome photography; unrelated stock property imagery has been removed.
+# Real Estate delivery reel
+- [ ] Curate and optimize supplied construction and completed-project media.
+- [ ] Replace Amenities only with a bilingual continuous reel and full-media viewer.
+- [ ] Verify desktop/mobile playback, pause, touch browsing, translations and unchanged inventory.

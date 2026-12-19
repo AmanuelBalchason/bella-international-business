@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useT } from '@/i18n/LanguageProvider';
-import RealEstateAmenities from '@/components/RealEstateAmenities';
+import RealEstateDeliveryReel from '@/components/RealEstateDeliveryReel';
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/components/ui/accordion';
 import { filterUnits, floors, paymentTerms, prices } from '@/data/realEstateInventory';
 
@@ -19,7 +19,7 @@ export default function RealEstateInventory() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <p className="font-inter text-sm uppercase tracking-wider text-primary mb-4">{t('Bella Riverside Apartment')}</p>
         <h2 className="font-marcellus text-3xl sm:text-4xl text-foreground mb-8">{t('Find Your Residence')}</h2>
-        <RealEstateAmenities />
+        <RealEstateDeliveryReel />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-border border border-border mb-10">
           {[
